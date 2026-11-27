@@ -840,11 +840,11 @@ test('任务 2 & 3: 四端 --purge-data 补齐 obsidian-prism-wallpaper.json（�
   assert.ok(macSetup.includes('"obsidian-prism-wallpaper.json"'), 'macOS Setup --purge-data must include obsidian-prism-wallpaper.json');
 
   // 3) README.md & README.en.md AI 代装规范与思考翻译自检核验
-  const readmeZh = fs.readFileSync(path.join(ROOT_DIR, 'README.md'), 'utf8');
+  const readmeMain = fs.readFileSync(path.join(ROOT_DIR, 'README.md'), 'utf8');
   const readmeEn = fs.readFileSync(path.join(ROOT_DIR, 'README.en.md'), 'utf8');
-  assert.ok(readmeZh.includes('npm run install:plugin') && readmeZh.includes('node tools/install-plugin.cjs --status'));
-  assert.ok(readmeZh.includes('严禁仅执行 `npm run inject`'));
-  assert.ok(readmeZh.includes('一键诊断'));
+  assert.ok(readmeMain.includes('npm run install:plugin') && readmeMain.includes('node tools/install-plugin.cjs --status'));
+  assert.ok(readmeMain.includes('Do NOT use `npm run inject`'));
+  assert.ok(readmeMain.includes('1-Click Diagnose'));
   assert.ok(readmeEn.includes('npm run install:plugin') && readmeEn.includes('node tools/install-plugin.cjs --status'));
   assert.ok(readmeEn.includes('Do NOT use `npm run inject`'));
   assert.ok(readmeEn.includes('1-Click Diagnose'));
